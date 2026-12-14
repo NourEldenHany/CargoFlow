@@ -13,6 +13,7 @@
         public DateTime CreatedAtUtc { get; set; }
 
         public DateTime UpdatedAtUtc { get; set; }
+        public ICollection<User> Users { get; set; } = new List<User>();
     }
 
     public enum TenantStatus
