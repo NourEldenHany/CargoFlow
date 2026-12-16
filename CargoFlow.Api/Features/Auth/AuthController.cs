@@ -1,4 +1,10 @@
+using CargoFlow.Api.Common.Auth;
+using CargoFlow.Api.Common.Results;
 using CargoFlow.Api.Features.Auth.Login;
+using CargoFlow.Api.Features.Auth.Logout;
+using CargoFlow.Api.Features.Auth.LogoutAll;
+using CargoFlow.Api.Features.Auth.Refresh;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CargoFlow.Api.Features.Auth;
@@ -15,19 +21,41 @@ public class AuthController : ControllerBase
     {
         var result = await handler.HandleAsync(request, ct);
 
-        return result.Outcome switch
-        {
-            LoginOutcome.Success => Ok(result.Response),
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : this.ToProblem(result.Error);
+    }
 
-            LoginOutcome.InvalidCredentials =>
-                Problem(statusCode: StatusCodes.Status401Unauthorized,
-                    title: "Invalid email or password."),
+    [HttpPost("refresh")]
+    public async Task<IActionResult> Refresh(
+        RefreshRequest request,
+        [FromServices] RefreshHandler handler,
+        CancellationToken ct)
+    {
+        var result = await handler.HandleAsync(request, ct);
 
-            LoginOutcome.AccountInactive =>
-                Problem(statusCode: StatusCodes.Status403Forbidden,
-                    title: "Account is not active."),
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : this.ToProblem(result.Error);
+    }
 
-            _ => Problem()
-        };
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout(
+        LogoutRequest request,
+        [FromServices] LogoutHandler handler,
+        CancellationToken ct)
+    {
+        await handler.HandleAsync(request, ct);
+        return NoContent();
+    }
+
+    [Authorize]
+    [HttpPost("logout-all")]
+    public async Task<IActionResult> LogoutAll(
+        [FromServices] LogoutAllHandler handler,
+        CancellationToken ct)
+    {
+        await handler.HandleAsync(User.GetUserId(), ct);
+        return NoContent();
     }
 }

@@ -1,7 +1,9 @@
-using System.Text;
 using CargoFlow.Api.Common;
 using CargoFlow.Api.Common.Auth;
 using CargoFlow.Api.Features.Auth.Login;
+using CargoFlow.Api.Features.Auth.Logout;
+using CargoFlow.Api.Features.Auth.LogoutAll;
+using CargoFlow.Api.Features.Auth.Refresh;
 using CargoFlow.Api.Features.Platform.Tenants.CreateTenant;
 using CargoFlow.Api.Persistence.Data;
 using CargoFlow.Api.Persistence.Entities;
@@ -12,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,7 +36,9 @@ builder.Services.AddOptions<JwtOptions>()
 builder.Services.AddSingleton<TokenService>();
 builder.Services.AddScoped<LoginHandler>();
 builder.Services.AddScoped<CreateTenantHandler>();
-
+builder.Services.AddScoped<RefreshHandler>();
+builder.Services.AddScoped<LogoutHandler>();
+builder.Services.AddScoped<LogoutAllHandler>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options => options.MapInboundClaims = false);
