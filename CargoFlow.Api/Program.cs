@@ -1,10 +1,13 @@
 using CargoFlow.Api.Common;
 using CargoFlow.Api.Common.Auth;
+using CargoFlow.Api.Common.Tenancy;
 using CargoFlow.Api.Features.Auth.Login;
 using CargoFlow.Api.Features.Auth.Logout;
 using CargoFlow.Api.Features.Auth.LogoutAll;
 using CargoFlow.Api.Features.Auth.Refresh;
 using CargoFlow.Api.Features.Platform.Tenants.CreateTenant;
+using CargoFlow.Api.Features.Warehouses.CreateWarehouse;
+using CargoFlow.Api.Features.Warehouses.ListWarehouses;
 using CargoFlow.Api.Persistence.Data;
 using CargoFlow.Api.Persistence.Entities;
 using CargoFlow.Api.Persistence.Seeding;
@@ -24,6 +27,8 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ITenantContext, TenantContext>();
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
@@ -39,6 +44,8 @@ builder.Services.AddScoped<CreateTenantHandler>();
 builder.Services.AddScoped<RefreshHandler>();
 builder.Services.AddScoped<LogoutHandler>();
 builder.Services.AddScoped<LogoutAllHandler>();
+builder.Services.AddScoped<CreateWarehouseHandler>();
+builder.Services.AddScoped<ListWarehousesHandler>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options => options.MapInboundClaims = false);

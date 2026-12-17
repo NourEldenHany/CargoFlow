@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213225812_InitialAuthSchema";
+    public override string LastMigrationId => "20261217002323_AddWarehouses";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -172,6 +172,51 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("CargoFlow.Api.Persistence.Entities.Warehouse", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("AddressLine")
+                    .HasMaxLength(300)
+                    .HasColumnType("nvarchar(300)");
+
+                b.Property<string>("City")
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("Code")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)");
+
+                b.Property<DateTime>("CreatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("bit");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(150)
+                    .HasColumnType("nvarchar(150)");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime>("UpdatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TenantId", "Code")
+                    .IsUnique();
+
+                b.ToTable("Warehouses");
+            });
+
         modelBuilder.Entity("CargoFlow.Api.Persistence.Entities.RefreshToken", b =>
             {
                 b.HasOne("CargoFlow.Api.Persistence.Entities.RefreshToken", "ReplacedByToken")
@@ -196,6 +241,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany("Users")
                     .HasForeignKey("TenantId")
                     .OnDelete(DeleteBehavior.NoAction);
+
+                b.Navigation("Tenant");
+            });
+
+        modelBuilder.Entity("CargoFlow.Api.Persistence.Entities.Warehouse", b =>
+            {
+                b.HasOne("CargoFlow.Api.Persistence.Entities.Tenant", "Tenant")
+                    .WithMany()
+                    .HasForeignKey("TenantId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
 
                 b.Navigation("Tenant");
             });
