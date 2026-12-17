@@ -5,7 +5,10 @@ using CargoFlow.Api.Features.Auth.Login;
 using CargoFlow.Api.Features.Auth.Logout;
 using CargoFlow.Api.Features.Auth.LogoutAll;
 using CargoFlow.Api.Features.Auth.Refresh;
+using CargoFlow.Api.Features.Auth.ChangePassword;
 using CargoFlow.Api.Features.Platform.Tenants.CreateTenant;
+using CargoFlow.Api.Features.Users.CreateUser;
+using CargoFlow.Api.Features.Users.ListUsers;
 using CargoFlow.Api.Features.Warehouses.CreateWarehouse;
 using CargoFlow.Api.Features.Warehouses.ListWarehouses;
 using CargoFlow.Api.Persistence.Data;
@@ -18,11 +21,15 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Text;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter()));
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
@@ -46,6 +53,9 @@ builder.Services.AddScoped<LogoutHandler>();
 builder.Services.AddScoped<LogoutAllHandler>();
 builder.Services.AddScoped<CreateWarehouseHandler>();
 builder.Services.AddScoped<ListWarehousesHandler>();
+builder.Services.AddScoped<CreateUserHandler>();
+builder.Services.AddScoped<ListUsersHandler>();
+builder.Services.AddScoped<ChangePasswordHandler>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options => options.MapInboundClaims = false);
@@ -98,7 +108,7 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(options => options.EnablePersistAuthorization());
 }
 
 app.UseHttpsRedirection();

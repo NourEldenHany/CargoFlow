@@ -1,5 +1,6 @@
 using CargoFlow.Api.Common.Auth;
 using CargoFlow.Api.Common.Results;
+using CargoFlow.Api.Features.Auth.ChangePassword;
 using CargoFlow.Api.Features.Auth.Login;
 using CargoFlow.Api.Features.Auth.Logout;
 using CargoFlow.Api.Features.Auth.LogoutAll;
@@ -57,5 +58,19 @@ public class AuthController : ControllerBase
     {
         await handler.HandleAsync(User.GetUserId(), ct);
         return NoContent();
+    }
+
+    [Authorize]
+    [HttpPost("change-password")]
+    public async Task<IActionResult> ChangePassword(
+        ChangePasswordRequest request,
+        [FromServices] ChangePasswordHandler handler,
+        CancellationToken ct)
+    {
+        var result = await handler.HandleAsync(User.GetUserId(), request, ct);
+
+        return result.IsSuccess
+            ? NoContent()
+            : this.ToProblem(result.Error);
     }
 }

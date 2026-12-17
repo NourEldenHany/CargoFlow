@@ -18,4 +18,14 @@ public static class AuthErrors
         "Auth.InvalidRefreshToken",
         "Invalid refresh token.",
         ErrorType.Unauthorized);
+
+    public static readonly Error InvalidCurrentPassword = new(
+        "Auth.InvalidCurrentPassword",
+        "Current password is incorrect.",
+        ErrorType.Validation);
+
+    public static readonly Error PasswordUnchanged = new(
+        "Auth.PasswordUnchanged",
+        "New password must be different from the current one.",
+        ErrorType.Validation);
 }
