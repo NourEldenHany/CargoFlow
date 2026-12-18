@@ -1,18 +1,26 @@
-# Build
+# .NET build output
 bin/
 obj/
+TestResults/
 
-# Visual Studio
+# Visual Studio and Rider
 .vs/
 *.user
 *.suo
-
-# Rider
 .idea/
 
+# Angular and Node
+node_modules/
+dist/
+.angular/
+
 # Secrets and local configuration
-appsettings.Development.json
 .env
+.env.*
+!.env.example
+
+# Logs
+*.log
 
 # OS
 .DS_Store
