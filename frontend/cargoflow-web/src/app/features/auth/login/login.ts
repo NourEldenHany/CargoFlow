@@ -1,13 +1,13 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/auth/auth.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink  } from '@angular/router';
 import { finalize } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-
+import { AuthStateService } from '../../../core/auth/auth-state.service';
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
@@ -15,7 +15,8 @@ export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-private readonly cdr = inject(ChangeDetectorRef);
+  private readonly authState = inject(AuthStateService);
+  private readonly cdr = inject(ChangeDetectorRef);
   isLoading = false;
   authError: string | null = null;
 
@@ -42,9 +43,7 @@ private readonly cdr = inject(ChangeDetectorRef);
       )
       .subscribe({
         next: (response) => {
-          console.log('Login successful:', response);
-
-          // هنضيف حفظ الـ session والـ navigation في الخطوة التالية.
+          this.authState.setSession(response);
         },
         error: (error: HttpErrorResponse) => {
           this.authError =

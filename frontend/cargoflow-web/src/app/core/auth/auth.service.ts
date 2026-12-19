@@ -18,5 +18,24 @@ export class AuthService {
     ).pipe(
       timeout(10_000)
     );;
+
   }
+  refresh(): Observable<AuthResponse> {
+  return this.http.post<AuthResponse>(
+    `${this.apiUrl}/refresh`,
+    null
+  ).pipe(
+    timeout(10_000)
+  );
+}
+
+logout(): Observable<void> {
+  return this.http.post<void>(
+    `${this.apiUrl}/logout`,
+    null
+  ).pipe(
+    timeout(10_000)
+  );
+}
+
 }
