@@ -1,0 +1,36 @@
+
+:root {
+  --cf-font-primary: 'Inter', sans-serif;
+  --cf-font-arabic: 'IBM Plex Sans Arabic', sans-serif;
+  --cf-font-mono: 'JetBrains Mono', monospace;
+
+  --cf-display-lg: 36px;
+  --cf-headline-lg: 24px;
+  --cf-headline-md: 18px;
+  --cf-title-md: 15px;
+  --cf-body-md: 14px;
+  --cf-body-sm: 13px;
+  --cf-label-sm: 11px;
+}
+
+body {
+  font-family: var(--cf-font-primary);
+  font-size: var(--cf-body-md);
+  line-height: 20px;
+  color: var(--cf-text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--cf-font-primary);
+  color: var(--cf-text-primary);
+}
+
+.font-mono {
+  font-family: var(--cf-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+[lang="ar"],
+[dir="rtl"] {
+  font-family: var(--cf-font-arabic);
+}

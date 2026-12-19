@@ -1,0 +1,58 @@
+
+:root {
+  // Brand
+  --cf-brand-green: #22C55E;
+  --cf-brand-ink: #111827;
+
+  // Primary
+  --cf-primary: #006E2F;
+  --cf-primary-hover: #005321;
+  --cf-on-primary: #FFFFFF;
+
+  // Backgrounds
+  --cf-background: #F8FAFC;
+  --cf-surface: #FFFFFF;
+  --cf-surface-low: #F1F5F9;
+  --cf-surface-container: #E2E8F0;
+
+  // Text
+  --cf-text-primary: #111827;
+  --cf-text-secondary: #475569;
+  --cf-text-muted: #64748B;
+
+  // Borders
+  --cf-border: #E2E8F0;
+  --cf-outline: #64748B;
+
+  // Status
+  --cf-success: #006E2F;
+  --cf-warning: #904D00;
+  --cf-error: #BA1A1A;
+  --cf-info: #006398;
+
+  // Spacing
+  --cf-space-1: 4px;
+  --cf-space-2: 8px;
+  --cf-space-3: 12px;
+  --cf-space-4: 16px;
+  --cf-space-6: 24px;
+  --cf-space-8: 32px;
+
+  // Radius
+  --cf-radius-sm: 6px;
+  --cf-radius: 8px;
+  --cf-radius-md: 10px;
+  --cf-radius-lg: 12px;
+  --cf-radius-xl: 16px;
+  --cf-radius-full: 9999px;
+
+  // Elevation
+  --cf-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+
+  // Motion
+  --cf-transition-fast: 120ms ease-out;
+  --cf-transition-normal: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  --cf-primary-hover: #005321;
+  --cf-primary-container: #DDFBE6;
+}

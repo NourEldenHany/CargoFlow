@@ -1,0 +1,130 @@
+
+<main class="login-page">
+
+  <!-- Header -->
+  <header class="login-header">
+    <div class="brand">
+      <img src="/assets/brand/logo-full-light.svg" class="brand-logo" alt="img">
+    </div>
+
+    <div class="portal-badge">
+      <span class="status-dot"></span>
+      Enterprise Portal
+    </div>
+  </header>
+
+  <!-- Login Form -->
+  <section class="login-content">
+
+    <div class="login-heading">
+      <h1>Sign in</h1>
+      <p>
+        Access your company's shipments, warehouses, drivers,
+        and live dispatch map.
+      </p>
+    </div>
+
+    <!-- Authentication Error -->
+    @if (authError) {
+      <div class="alert alert-danger d-flex align-items-start gap-2"
+           role="alert">
+        <div>
+          <strong>Sign in failed</strong>
+            <p class="mb-0">{{ authError }}</p>
+        </div>
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Email -->
+      <div class="mb-4">
+        <label for="email" class="form-label">Work email</label>
+
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          placeholder="name@company.com"
+          autocomplete="username"
+          formControlName="email"
+          [class.is-invalid]="
+            form.controls.email.touched &&
+            form.controls.email.invalid
+          "
+        />
+
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <div class="invalid-feedback">
+            Enter a valid email address.
+          </div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <div class="d-flex justify-content-between">
+          <label for="password" class="form-label">Password</label>
+          <a routerLink="/forgot-password" class="forgot-link">
+            Forgot password?
+          </a>
+        </div>
+
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          formControlName="password"
+          [class.is-invalid]="
+            form.controls.password.touched &&
+            form.controls.password.invalid
+          "
+        />
+
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <div class="invalid-feedback">
+            Password is required.
+          </div>
+        }
+      </div>
+
+      <!-- Remember Me -->
+      <div class="form-check mb-4">
+        <input
+          id="rememberMe"
+          type="checkbox"
+          class="form-check-input"
+        />
+        <label for="rememberMe" class="form-check-label">
+          Keep me signed in on this workstation
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="btn btn-primary w-100 login-button"
+        [disabled]="form.invalid || isLoading"
+      >
+        @if (isLoading) {
+          <span class="spinner-border spinner-border-sm me-2"
+                aria-hidden="true"></span>
+          Signing in...
+        } @else {
+          Sign in to CargoFlow
+        }
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="login-footer">
+    <span>CargoFlow Multi-Tenant Logistics Platform</span>
+    <span>Secure Access</span>
+  </footer>
+
+</main>

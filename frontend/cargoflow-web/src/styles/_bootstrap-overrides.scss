@@ -1,0 +1,26 @@
+
+.btn-primary {
+  --bs-btn-bg: var(--cf-primary);
+  --bs-btn-border-color: var(--cf-primary);
+  --bs-btn-hover-bg: var(--cf-primary-hover);
+  --bs-btn-hover-border-color: var(--cf-primary-hover);
+  --bs-btn-active-bg: var(--cf-primary-hover);
+  --bs-btn-active-border-color: var(--cf-primary-hover);
+}
+
+.form-control {
+  border-color: var(--cf-border);
+  border-radius: var(--cf-radius);
+  color: var(--cf-text-primary);
+}
+
+.form-control:focus {
+  border-color: var(--cf-primary);
+  box-shadow: 0 0 0 1px var(--cf-primary);
+}
+
+.card {
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-lg);
+  box-shadow: var(--cf-shadow-sm);
+}

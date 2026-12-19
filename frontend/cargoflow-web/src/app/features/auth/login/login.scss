@@ -1,0 +1,219 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--cf-space-8) 64px;
+  background: var(--cf-surface);
+  color: var(--cf-text-primary);
+}
+
+.login-header,
+.login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  color: var(--cf-brand-ink);
+  text-decoration: none;
+  font-family: var(--cf-font-primary);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.brand-logo {
+  display: block;
+  width: 180px;
+  height: 40px;
+  object-fit: contain;
+}
+.portal-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  padding: 7px var(--cf-space-3);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-full);
+  background: var(--cf-surface-low);
+  color: var(--cf-text-secondary);
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--cf-radius-full);
+  background: var(--cf-brand-green);
+}
+
+.login-content {
+  width: 100%;
+  max-width: 448px;
+  margin: auto;
+  padding: 48px 0;
+}
+
+.login-heading {
+  margin-bottom: var(--cf-space-8);
+
+  h1 {
+    margin-bottom: 12px;
+    font-size: var(--cf-headline-lg);
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    line-height: 32px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--cf-text-secondary);
+    font-size: var(--cf-body-md);
+    line-height: 1.6;
+  }
+}
+
+.form-label {
+  color: var(--cf-text-primary);
+  font-size: var(--cf-label-lg);
+  font-weight: 500;
+}
+
+.form-control {
+  min-height: 44px;
+  border-color: var(--cf-border);
+  border-radius: var(--cf-radius);
+  color: var(--cf-text-primary);
+  font-family: var(--cf-font-primary);
+  font-size: var(--cf-body-md);
+  transition:
+    border-color var(--cf-transition-fast),
+    box-shadow var(--cf-transition-fast);
+
+  &:focus {
+    border-color: var(--cf-primary);
+    box-shadow: 0 0 0 1px var(--cf-primary);
+  }
+
+  &::placeholder {
+    color: var(--cf-text-muted);
+  }
+}
+
+.forgot-link {
+  color: var(--cf-primary);
+  font-size: var(--cf-body-sm);
+  text-decoration: none;
+  transition: color var(--cf-transition-fast);
+
+  &:hover {
+    color: var(--cf-primary-hover);
+    text-decoration: underline;
+  }
+}
+
+.form-check-label {
+  color: var(--cf-text-secondary);
+  font-size: var(--cf-body-sm);
+}
+
+.form-check-input {
+  &:checked {
+    background-color: var(--cf-primary);
+    border-color: var(--cf-primary);
+  }
+
+  &:focus {
+    border-color: var(--cf-primary);
+    box-shadow: 0 0 0 2px var(--cf-primary-container);
+  }
+}
+
+.login-button {
+  min-height: 46px;
+  border-color: var(--cf-primary);
+  border-radius: var(--cf-radius);
+  background: var(--cf-primary);
+  color: var(--cf-on-primary);
+  font-size: var(--cf-body-md);
+  font-weight: 500;
+  transition:
+    background-color var(--cf-transition-fast),
+    border-color var(--cf-transition-fast);
+
+  &:hover:not(:disabled) {
+    border-color: var(--cf-primary-hover);
+    background: var(--cf-primary-hover);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.login-footer {
+  color: var(--cf-text-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .login-page {
+    padding: var(--cf-space-6);
+  }
+
+  .login-content {
+    max-width: 448px;
+    padding: 40px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .login-page {
+    padding: var(--cf-space-4);
+  }
+
+  .login-header {
+    gap: var(--cf-space-3);
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .portal-badge {
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+
+  .login-content {
+    padding: var(--cf-space-8) 0;
+  }
+
+  .login-heading h1 {
+    font-size: 22px;
+  }
+
+  .login-footer {
+    gap: var(--cf-space-3);
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
