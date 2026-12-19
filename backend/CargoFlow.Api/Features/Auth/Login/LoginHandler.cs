@@ -1,7 +1,6 @@
 using CargoFlow.Api.Common;
 using CargoFlow.Api.Common.Auth;
 using CargoFlow.Api.Common.Results;
-using CargoFlow.Api.Features.Auth;
 using CargoFlow.Api.Persistence.Data;
 using CargoFlow.Api.Persistence.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -9,13 +8,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CargoFlow.Api.Features.Auth.Login;
 
+// The refresh token travels separately so the controller can put it in a cookie
+public sealed record LoginResult(
+    LoginResponse Response,
+    IssuedRefreshToken RefreshToken);
+
 public sealed class LoginHandler(
     ApplicationDbContext db,
     IPasswordHasher<User> passwordHasher,
     TokenService tokenService,
     TimeProvider timeProvider)
 {
-    public async Task<Result<LoginResponse>> HandleAsync(
+    public async Task<Result<LoginResult>> HandleAsync(
         LoginRequest request,
         CancellationToken ct)
     {
@@ -27,7 +31,7 @@ public sealed class LoginHandler(
 
         if (user is null)
         {
-            // Same hashing cost so response time does not reveal whether the email exists.
+            // Same hashing cost so response time does not reveal whether the email exists
             passwordHasher.HashPassword(new User(), request.Password);
             return AuthErrors.InvalidCredentials;
         }
@@ -64,10 +68,8 @@ public sealed class LoginHandler(
 
         await db.SaveChangesAsync(ct);
 
-        return new LoginResponse(
-            accessToken.Value,
-            accessToken.ExpiresAtUtc,
-            refreshToken.Value,
-            refreshToken.ExpiresAtUtc);
+        return new LoginResult(
+            new LoginResponse(accessToken.Value, accessToken.ExpiresAtUtc),
+            new IssuedRefreshToken(refreshToken.Value, refreshToken.ExpiresAtUtc));
     }
 }

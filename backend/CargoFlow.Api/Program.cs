@@ -56,6 +56,7 @@ builder.Services.AddScoped<ListWarehousesHandler>();
 builder.Services.AddScoped<CreateUserHandler>();
 builder.Services.AddScoped<ListUsersHandler>();
 builder.Services.AddScoped<ChangePasswordHandler>();
+builder.Services.AddSingleton<RefreshTokenCookie>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options => options.MapInboundClaims = false);

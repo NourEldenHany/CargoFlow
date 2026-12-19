@@ -12,7 +12,7 @@ namespace CargoFlow.Api.Features.Auth;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController : ControllerBase
+public class AuthController(RefreshTokenCookie refreshCookie) : ControllerBase
 {
     [HttpPost("login")]
     public async Task<IActionResult> Login(
@@ -22,31 +22,47 @@ public class AuthController : ControllerBase
     {
         var result = await handler.HandleAsync(request, ct);
 
-        return result.IsSuccess
-            ? Ok(result.Value)
-            : this.ToProblem(result.Error);
+        if (result.IsFailure)
+            return this.ToProblem(result.Error);
+
+        refreshCookie.Append(Response, result.Value.RefreshToken);
+        return Ok(result.Value.Response);
     }
 
     [HttpPost("refresh")]
     public async Task<IActionResult> Refresh(
-        RefreshRequest request,
         [FromServices] RefreshHandler handler,
         CancellationToken ct)
     {
-        var result = await handler.HandleAsync(request, ct);
+        var token = refreshCookie.Read(Request);
 
-        return result.IsSuccess
-            ? Ok(result.Value)
-            : this.ToProblem(result.Error);
+        if (token is null)
+            return this.ToProblem(AuthErrors.InvalidRefreshToken);
+
+        var result = await handler.HandleAsync(token, ct);
+
+        if (result.IsFailure)
+        {
+            // Do not leave a dead cookie in the browser
+            refreshCookie.Delete(Response);
+            return this.ToProblem(result.Error);
+        }
+
+        refreshCookie.Append(Response, result.Value.RefreshToken);
+        return Ok(result.Value.Response);
     }
 
     [HttpPost("logout")]
     public async Task<IActionResult> Logout(
-        LogoutRequest request,
         [FromServices] LogoutHandler handler,
         CancellationToken ct)
     {
-        await handler.HandleAsync(request, ct);
+        var token = refreshCookie.Read(Request);
+
+        if (token is not null)
+            await handler.HandleAsync(token, ct);
+
+        refreshCookie.Delete(Response);
         return NoContent();
     }
 

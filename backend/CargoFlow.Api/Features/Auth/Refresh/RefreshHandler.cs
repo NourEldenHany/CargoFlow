@@ -1,22 +1,26 @@
 using CargoFlow.Api.Common.Auth;
 using CargoFlow.Api.Common.Results;
-using CargoFlow.Api.Features.Auth;
 using CargoFlow.Api.Persistence.Data;
 using CargoFlow.Api.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CargoFlow.Api.Features.Auth.Refresh;
 
+// The refresh token travels separately so the controller can put it in a cookie
+public sealed record RefreshResult(
+    RefreshResponse Response,
+    IssuedRefreshToken RefreshToken);
+
 public sealed class RefreshHandler(
     ApplicationDbContext db,
     TokenService tokenService,
     TimeProvider timeProvider)
 {
-    public async Task<Result<RefreshResponse>> HandleAsync(
-        RefreshRequest request,
+    public async Task<Result<RefreshResult>> HandleAsync(
+        string refreshToken,
         CancellationToken ct)
     {
-        var hash = TokenService.HashRefreshToken(request.RefreshToken);
+        var hash = TokenService.HashRefreshToken(refreshToken);
 
         var token = await db.RefreshTokens
             .AsNoTracking()
@@ -31,7 +35,7 @@ public sealed class RefreshHandler(
 
         if (token.RevokedAtUtc is not null)
         {
-            // A rotated token was presented again - possible theft.
+            // A rotated token was presented again - possible theft
             if (token.ReplacedByTokenId is not null)
                 await RevokeFamilyAsync(token.TokenFamilyId, now, ct);
 
@@ -63,7 +67,7 @@ public sealed class RefreshHandler(
         db.RefreshTokens.Add(newToken);
         await db.SaveChangesAsync(ct);
 
-        // Only one concurrent request can revoke and replace this token.
+        // Atomic update: succeeds only if the token is still not revoked
         var rotated = await db.RefreshTokens
             .Where(t => t.Id == token.Id && t.RevokedAtUtc == null)
             .ExecuteUpdateAsync(s => s
@@ -72,6 +76,7 @@ public sealed class RefreshHandler(
 
         if (rotated == 0)
         {
+            // A concurrent request already used this token
             await tx.RollbackAsync(ct);
             await RevokeFamilyAsync(token.TokenFamilyId, now, ct);
             return AuthErrors.InvalidRefreshToken;
@@ -81,11 +86,9 @@ public sealed class RefreshHandler(
 
         var accessToken = tokenService.CreateAccessToken(user, now);
 
-        return new RefreshResponse(
-            accessToken.Value,
-            accessToken.ExpiresAtUtc,
-            newRefresh.Value,
-            newRefresh.ExpiresAtUtc);
+        return new RefreshResult(
+            new RefreshResponse(accessToken.Value, accessToken.ExpiresAtUtc),
+            new IssuedRefreshToken(newRefresh.Value, newRefresh.ExpiresAtUtc));
     }
 
     private Task<int> RevokeFamilyAsync(

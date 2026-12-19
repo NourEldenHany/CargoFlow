@@ -9,13 +9,13 @@ public sealed class LogoutHandler(
     TimeProvider timeProvider)
 {
     public async Task HandleAsync(
-        LogoutRequest request,
+        string refreshToken,
         CancellationToken ct)
     {
-        var hash = TokenService.HashRefreshToken(request.RefreshToken);
+        var hash = TokenService.HashRefreshToken(refreshToken);
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
-        // Unknown and already revoked tokens are silently ignored.
+        // Idempotent: unknown or already revoked tokens are silently ignored
         await db.RefreshTokens
             .Where(t => t.TokenHash == hash && t.RevokedAtUtc == null)
             .ExecuteUpdateAsync(s => s
