@@ -7,6 +7,8 @@ using CargoFlow.Api.Features.Auth.LogoutAll;
 using CargoFlow.Api.Features.Auth.Refresh;
 using CargoFlow.Api.Features.Auth.ChangePassword;
 using CargoFlow.Api.Features.Platform.Tenants.CreateTenant;
+using CargoFlow.Api.Features.Platform.Tenants.ChangeTenantStatus;
+using CargoFlow.Api.Features.Platform.Tenants.ListTenants;
 using CargoFlow.Api.Features.Users.CreateUser;
 using CargoFlow.Api.Features.Users.ListUsers;
 using CargoFlow.Api.Features.Warehouses.CreateWarehouse;
@@ -48,6 +50,8 @@ builder.Services.AddOptions<JwtOptions>()
 builder.Services.AddSingleton<TokenService>();
 builder.Services.AddScoped<LoginHandler>();
 builder.Services.AddScoped<CreateTenantHandler>();
+builder.Services.AddScoped<ListTenantsHandler>();
+builder.Services.AddScoped<ChangeTenantStatusHandler>();
 builder.Services.AddScoped<RefreshHandler>();
 builder.Services.AddScoped<LogoutHandler>();
 builder.Services.AddScoped<LogoutAllHandler>();
