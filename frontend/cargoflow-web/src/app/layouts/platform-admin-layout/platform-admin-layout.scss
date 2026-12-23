@@ -1,0 +1,201 @@
+*{
+  margin: 0%;
+  padding: 0%;
+}
+.container{
+  display: flex;
+  min-width: 100%;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  border-bottom: 1px solid #E2E8F0;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  margin-left: 20px;
+  min-width: 0;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+
+  // CargoFlow Platform
+  span:first-child {
+    color: #475569;
+  }
+
+  // Current page
+  span:last-child {
+    color: #111827;
+  }
+
+  // Chevron
+  .material-symbols-outlined {
+    font-size: 15px;
+    color: #64748B;
+  }
+}
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #111827;
+  color: #f8fafc;
+}
+
+/* Brand */
+
+.brand {
+  height: 56px;
+  padding: 40px 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  text-decoration: none;
+  border-bottom: 1px solid #1e293b;
+}
+
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.brand-info,
+.admin-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #22c55e;
+}
+
+.brand-role {
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Navigation */
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-section-title {
+  padding: 4px 8px 8px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 8px;
+  border-radius: 8px;
+
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: 120ms ease-out;
+}
+
+.sidebar-nav a:hover {
+  background: #1e293b;
+  color: #22c55e;
+}
+
+.sidebar-nav a.active {
+  background: #1e293b;
+  color: #22c55e;
+}
+
+.sidebar-nav .material-symbols-outlined {
+  font-size: 20px;
+}
+
+/* Footer */
+
+.sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid #1e293b;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #22c55e;
+  color: #111827;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-name {
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-role {
+  margin-top: 2px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .sidebar {
+    display: none;
+  }
+}

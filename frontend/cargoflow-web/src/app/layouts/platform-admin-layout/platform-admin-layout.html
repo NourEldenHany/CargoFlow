@@ -1,0 +1,61 @@
+<div class="container">
+  <aside class="sidebar">
+    <a routerLink="/platform" class="brand">
+      <div class="brand">
+        <img src="/assets/brand/logo-icon.svg" class="brand-logo" alt="img" />
+      </div>
+
+      <div class="brand-info">
+        <span class="brand-name">CargoFlow</span>
+        <span class="brand-role">Platform Admin</span>
+      </div>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Platform navigation">
+      <a routerLink="/platform/tenants" routerLinkActive="active">
+        <span class="material-symbols-outlined">domain</span>
+        <span>Tenants</span>
+      </a>
+
+      <a routerLink="/platform/users" routerLinkActive="active">
+        <span class="material-symbols-outlined">admin_panel_settings</span>
+        <span>Platform Users</span>
+      </a>
+
+      <a routerLink="/platform/health" routerLinkActive="active">
+        <span class="material-symbols-outlined">monitoring</span>
+        <span>System Health</span>
+      </a>
+
+      <a routerLink="/platform/audit-logs" routerLinkActive="active">
+        <span class="material-symbols-outlined">receipt_long</span>
+        <span>Audit Logs</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">PA</div>
+
+      <div class="admin-info">
+        <span class="admin-name">System Root</span>
+        <span class="admin-role">PlatformAdmin</span>
+      </div>
+    </div>
+  </aside>
+  <div class="content">
+    <header class="header">
+      <nav class="breadcrumb">
+        <span>CargoFlow Platform</span>
+
+        <span class="material-symbols-outlined">
+          chevron_right
+        </span>
+
+        <span class="">{{ breadcrumb }}</span>
+      </nav>
+    </header>
+     <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+  </div>
+</div>
