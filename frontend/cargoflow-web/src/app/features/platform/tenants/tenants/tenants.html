@@ -1,1 +1,103 @@
-<p>tenants works!</p>
+<div class="tenants-page">
+  <header class="page-header">
+    <div>
+      <h1>Platform Tenants</h1>
+      <p>Provision delivery companies, manage tenant suspension states, and oversee platform-wide administrators.</p>
+    </div>
+    <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" (click)="toggleForm()">
+      <span class="material-symbols-outlined fs-6" aria-hidden="true">add_business</span>
+      Provision tenant
+    </button>
+  </header>
+
+  @if (error()) {
+    <div class="alert alert-danger mb-0" role="alert">{{ error() }}</div>
+  }
+
+  @if (showForm()) {
+    <form class="card tenant-form" [formGroup]="form" (ngSubmit)="create()">
+      <div>
+        <label class="form-label" for="companyName">Company name</label>
+        <input id="companyName" type="text" class="form-control" formControlName="companyName"
+          [class.is-invalid]="form.controls.companyName.touched && form.controls.companyName.invalid" />
+      </div>
+      <div>
+        <label class="form-label" for="slug">Slug (lowercase, e.g. swift-line)</label>
+        <input id="slug" type="text" class="form-control" formControlName="slug"
+          [class.is-invalid]="form.controls.slug.touched && form.controls.slug.invalid" />
+      </div>
+      <div>
+        <label class="form-label" for="ownerDisplayName">Owner name</label>
+        <input id="ownerDisplayName" type="text" class="form-control" formControlName="ownerDisplayName"
+          [class.is-invalid]="form.controls.ownerDisplayName.touched && form.controls.ownerDisplayName.invalid" />
+      </div>
+      <div>
+        <label class="form-label" for="ownerEmail">Owner email</label>
+        <input id="ownerEmail" type="email" class="form-control" formControlName="ownerEmail" autocomplete="off"
+          [class.is-invalid]="form.controls.ownerEmail.touched && form.controls.ownerEmail.invalid" />
+      </div>
+      <div>
+        <label class="form-label" for="ownerInitialPassword">Initial password (8+ characters)</label>
+        <input id="ownerInitialPassword" type="password" class="form-control" formControlName="ownerInitialPassword" autocomplete="new-password"
+          [class.is-invalid]="form.controls.ownerInitialPassword.touched && form.controls.ownerInitialPassword.invalid" />
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline-secondary" (click)="toggleForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSaving()">Create</button>
+      </div>
+    </form>
+  }
+
+  @if (isLoading()) {
+    <p>Loading tenants...</p>
+  } @else {
+    <section class="kpi-grid">
+      @for (kpi of kpis(); track kpi.label) {
+        <article class="card kpi-card">
+          <span class="kpi-label">{{ kpi.label }}</span>
+          <span class="kpi-value" [class]="kpi.tone">{{ kpi.value | number }}</span>
+        </article>
+      }
+    </section>
+
+    <section class="card table-card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Tenant Company</th>
+              <th scope="col">Tenant ID</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Users</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (tenant of tenants(); track tenant.id) {
+              <tr>
+                <td>
+                  <div class="tenant-name">{{ tenant.name }}</div>
+                  <div class="tenant-domain font-mono">{{ tenant.slug }}</div>
+                </td>
+                <td class="font-mono" [title]="tenant.id">{{ tenant.id.slice(0, 8) }}</td>
+                <td>{{ tenant.ownerName ?? '—' }}</td>
+                <td class="font-mono">{{ tenant.usersCount }}</td>
+                <td><span class="status" [class.suspended]="tenant.status !== 'Active'">{{ tenant.status }}</span></td>
+                <td class="text-end">
+                  @if (tenant.status === 'Active' || tenant.status === 'Suspended') {
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="isSaving()" (click)="changeStatus(tenant)">
+                      {{ tenant.status === 'Active' ? 'Suspend' : 'Reactivate' }}
+                    </button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6" class="text-center">No tenants yet.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</div>
