@@ -4,3 +4,8 @@
 @import './styles/typography';
 @import './styles/global';
 @import './styles/bootstrap-overrides';
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

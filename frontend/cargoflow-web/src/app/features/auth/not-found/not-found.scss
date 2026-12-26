@@ -1,0 +1,85 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--cf-space-8) 64px;
+  background: var(--cf-surface);
+  color: var(--cf-text-primary);
+}
+.login-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  color: var(--cf-brand-ink);
+  text-decoration: none;
+  font-family: var(--cf-font-primary);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.brand-logo {
+  display: block;
+  width: 180px;
+  height: 40px;
+  object-fit: contain;
+}
+.portal-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  padding: 7px var(--cf-space-3);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-full);
+  background: var(--cf-surface-low);
+  color: var(--cf-text-secondary);
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--cf-radius-full);
+  background: var(--cf-brand-green);
+}
+.container {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.error-code {
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cf-brand-green);
+  letter-spacing: 12px;
+}
+
+h1 {
+  margin-top: 24px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--cf-text-primary);
+}
+
+p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--cf-text-secondary);
+}

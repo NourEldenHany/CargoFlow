@@ -44,6 +44,9 @@ export class Login {
       .subscribe({
         next: (response) => {
           this.authState.setSession(response);
+          if(this.authState.isPlatformAdmin()){
+          this.router.navigate(['platform'])
+          }
         },
         error: (error: HttpErrorResponse) => {
           this.authError =

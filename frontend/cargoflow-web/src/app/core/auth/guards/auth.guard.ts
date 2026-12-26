@@ -23,6 +23,23 @@ export const guestGuard: CanActivateFn = () => {
   if (!authState.isAuthenticated()) {
     return true;
   }
-
+  if(authState.isPlatformAdmin()){
+    return router.createUrlTree(['/platform']);
+  }
   return router.createUrlTree(['/']);
+};
+
+export const platformAdminGuard: CanActivateFn = () => {
+  const authState = inject(AuthStateService);
+  const router = inject(Router);
+
+  if (!authState.isAuthenticated()) {
+    return router.createUrlTree(['/login']);
+  }
+
+  if (authState.isPlatformAdmin()) {
+    return true;
+  }
+
+  return router.createUrlTree(['/not-found']);
 };
